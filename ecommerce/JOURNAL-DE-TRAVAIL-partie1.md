@@ -32,9 +32,9 @@ Une ligne par étape de la partie 1 (étapes 0 à 3). Le statut prend l'une des 
 
 | Étape | Tâche | Responsable principal | Aide apportée par | Statut | Commits (hash courts) |
 | :---- | :---- | :---- | :---- | :---- | :---- |
-| 0 | Installation FlightPHP, layout, header, footer, extraction du CSS (`style.css`), chemins `/assets/images` |  |  |  |  |
+| 0 | Installation FlightPHP, layout, header, footer, extraction du CSS (`style.css`), chemins `/assets/images` | E2 | Claude | terminé | structure du dossier, layout, layout 2 |
 | 1 | Table `categorie`, menu, bande, vignettes et footer issus de la base | E1 | Claude | terminé |  |
-| 2 | Table `produit`, page `/produits` et filtre par catégorie, nouveautés de l'accueil |  |  |  |  |
+| 2 | Table `produit`, page `/produits` et filtre par catégorie, nouveautés de l'accueil | E2 |  | en cours |  |
 | 3 | Fiche produit dynamique (prix, quantité et total), produits similaires |  |  |  |  |
 
 ---
@@ -46,7 +46,7 @@ Une entrée par séance de travail et par personne. Écrire l'entrée au moment 
 | Date | Début | Fin | Auteur | Étape | Travail réalisé | Fichiers touchés | Commit(s) | Résultat (OK, partiel, bloqué) |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
 | *Exemple* 17/12/2026 | 08:30 | 09:10 | Prénom NOM | 1 | Création de `categorie`, fonction `liste_categories()`, menu et vignettes de l'accueil en boucle | `sql/schema.sql`, `app/models/categorie.php`, `app/views/partials/header.php`, `app/views/home.php` | `a1b2c3d` | OK |
-|  |  |  |  |  |  |  |  |  |
+| 17/12/2026 | 9:30 | 10:30 | Ryan RAZAFIMBELO | 0 | Mise en place de FlightPHP, découpage des pages du template en vues, extraction du CSS | `public/assets/css/style.css`, `app/views/layout.php`, `app/views/home.php`, `app/views/produit.php`, `app/views/fiche.php`, `app/views/partials/header.php`, `app/views/partials/footer.php`, | `structure du dossier`, `layout`, `layout 2` | OK |
 |  |  |  |  |  |  |  |  |  |
 |  |  |  |  |  |  |  |  |  |
 
@@ -69,20 +69,20 @@ Un bloc par prompt. Copier le modèle.
 **Prompt envoyé :**
 
 ```
-(coller ici le prompt complet)
+etape 0, petit a petit
 ```
 
 **Réponse de l'IA (résumé en 2 à 5 lignes) :**
 
-> ...
+> il a commencé par me donner la liste des taches à faire.
 
-**Utilisation de la réponse :** `utilisée telle quelle` / `utilisée après modification` / `rejetée`
+**Utilisation de la réponse :** `utilisée après modification`
 
-- **Modifications faites par l'étudiant et raison :**  
+- **Modifications faites par l'étudiant et raison :** il y a eu des conflits sur l'ecriture des codes. Claude n'avait pas le contexte excate de l'exercice. 
 - **Vérification :** comment la réponse a été testée (exécution, comparaison avec la page correspondante de `template/version-A` dans le navigateur, lecture du code)  
-- **Fichier(s) et commit concernés :**  
+- **Fichier(s) et commit concernés :**  `structure du dossier`
 - **Explication personnelle :** expliquer en 2 phrases le fonctionnement du code obtenu, avec les mots de l'étudiant
-
+- **Explication personnelle :** liaison et creation du fonctinement de la page d'accueil avec la page des produits pour le transformer en framework.
 ### Prompt n° 2
 
 - **Date et heure :**  
@@ -114,7 +114,7 @@ Un bloc par prompt. Copier le modèle.
 
 | N° | Auteur | Étape | Utilisation (telle quelle, modifiée, rejetée) | Commit |
 | :---- | :---- | :---- | :---- | :---- |
-| 1 |  |  |  |  |
+| 1 | E2 | 0 | modifiée | structure du dossier |
 | 2 |  |  |  |  |
 
 ---
@@ -123,7 +123,7 @@ Un bloc par prompt. Copier le modèle.
 
 | Date | Auteur | Étape | Problème (message d'erreur exact) | Cause trouvée | Solution appliquée | Source utilisée (cours, documentation, IA, camarade) |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
-|  |  |  |  |  |  |  |
+| 17/12/2026 | E2 | 0 | PS D:\vs\S3\web\TD-partie-1\dev\ecommerce-20261217\ecommerce> git push origin main To https://github.com/rabemananjaratanjonomena-blip/ecommerce-20261217.git ! [rejected]main -> main (fetch first) error: failed to push some refs to 'https://github.com/rabemananjaratanjonomena blip/ecommerce-20261217.git' hint: Updates were rejected because the remote contains work that you do not hint: have locally. This is usually caused by another repository pushing to hint: the same ref. If you want to integrate the remote changes, use hint: 'git pull' before pushing again. hint: See the 'Note about fast-forwards' in 'git push --help' for details. | conflit git pull et git push |  git rebase --continue, git -c core.editor=true rebase --continue | Gemini |
 
 ---
 
