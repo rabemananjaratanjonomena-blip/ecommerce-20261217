@@ -19,12 +19,16 @@ function nom_categorie($idCategorie) {
     return $requete->fetchColumn();
 }
 
-function derniers_produits($idCategorie, $limite) {
+
+function derniers_produits($idCategorie, $limite)
+{
     $requete = Flight::db()->prepare('SELECT * FROM produit WHERE categorie_id = ? ORDER BY id DESC LIMIT ?');
     $requete->bindValue(1, (int) $idCategorie, PDO::PARAM_INT);
     $requete->bindValue(2, (int) $limite, PDO::PARAM_INT);
+    $requete->execute();
+    return $requete->fetchAll();
+}
 
-    
 function fiche_produit($id)
 {
     $requete = Flight::db()->prepare(

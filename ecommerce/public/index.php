@@ -2,7 +2,10 @@
 require __DIR__ . '/../vendor/autoload.php';
 require __DIR__ . '/../app/models/produit.php';
 require __DIR__ . '/../app/models/categorie.php';
-require __DIR__ . '/../app/models/produit.php';
+
+ini_set('display_errors', '1');
+error_reporting(E_ALL);
+Flight::set('flight.handle_errors', false);
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 Flight::register('db', 'PDO', ['sqlite:' . __DIR__ . '/../data/shop.db'], function ($pdo) {

@@ -35,7 +35,7 @@ Une ligne par étape de la partie 1 (étapes 0 à 3). Le statut prend l'une des 
 | 0 | Installation FlightPHP, layout, header, footer, extraction du CSS (`style.css`), chemins `/assets/images` | E2 | Claude | terminé | structure du dossier, layout, layout 2 |
 | 1 | Table `categorie`, menu, bande, vignettes et footer issus de la base | E1 | Claude | terminé | " etape 1 Table categorie, menu, bande, vignettes et footer issus de la base" |
 | 2 | Table `produit`, page `/produits` et filtre par catégorie, nouveautés de l'accueil | E2 |  | en cours |  |
-| 3 | Fiche produit dynamique (prix, quantité et total), produits similaires |  E1|  Claude| en cours |  |
+| 3 | Fiche produit dynamique (prix, quantité et total), produits similaires |  E1|  Claude| fini |  |
 
 
 ---
@@ -48,7 +48,7 @@ Une entrée par séance de travail et par personne. Écrire l'entrée au moment 
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
 | 17/12/2026 | 9:30 | 10:30 | Ryan RAZAFIMBELO | 0 | Mise en place de FlightPHP, découpage des pages du template en vues, extraction du CSS | `public/assets/css/style.css`, `app/views/layout.php`, `app/views/home.php`, `app/views/produit.php`, `app/views/fiche.php`, `app/views/partials/header.php`, `app/views/partials/footer.php`, | `structure du dossier`, `layout`, `layout 2` | OK |
 |  17/12/2026 | 10:00 | 10:55 | Rabemananjara Tanjonomena | 1 | Création de `categorie`, fonction `liste_categories()`, menu et vignettes de l'accueil en boucle | `sql/schema.sql`, `app/models/categorie.php`, `app/views/partials/header.php`, `app/views/home.php` | etape 1 Table categorie, menu, bande, vignettes et footer issus de la base" | OK |
-|  17/12/2026 | 11:00 |  | Rabemananjara Tanjonomena | 3 | Fiche produit dynamique (prix, quantité et total), produits similaires| etape 1 Table categorie, menu, bande, vignettes et footer issus de la base" | OK |
+|  17/12/2026 | 11:00 |  | Rabemananjara Tanjonomena | 3 | Fiche produit dynamique (prix, quantité et total), produits similaires| Etape 3 | OK |
 |  |  |  |  |  |  |  |  |  |
 |  |  |  |  |  |  |  |  |  |
 
@@ -85,13 +85,14 @@ etape 0, petit a petit
 - **Fichier(s) et commit concernés :**  `structure du dossier`
 - **Explication personnelle :** expliquer en 2 phrases le fonctionnement du code obtenu, avec les mots de l'étudiant
 - **Explication personnelle :** liaison et creation du fonctinement de la page d'accueil avec la page des produits pour le transformer en framework.
+
 ### Prompt n° 2
 
 - **Date et heure :** 17/12/2026, 10h30
 - **Auteur :** Rabemananjara Tanjonomena ETU5045
 - **Outil et modèle :** Claude (Anthropic), Claude Sonnet 5.5
-- **Étape concernée :** Etape 1 table catégories
-- **Objectif visé :** vérifié l'écriture d'un chemin d'une image
+- **Étape concernée :** Étape 1 : table catégorie
+- **Objectif visé :** vérifier l'écriture du chemin d'une image dans la base
 
 **Prompt envoyé :**
 
@@ -99,7 +100,6 @@ etape 0, petit a petit
 le chemin des photos c'est comme sa /home/rabemananjara/Documents/JavaScript/eval/ecommerce-20261217/ecommerce/public/assets/images/kid-01.jpg
 
 est ce que je le colle comme sa dans la bases ?
-
 ```
 
 **Réponse de l'IA (résumé) :**
@@ -108,11 +108,37 @@ est ce que je le colle comme sa dans la bases ?
 
 **Utilisation de la réponse :**
 
-- **Modifications faites par l'étudiant et raison :** pas de modification
-- **Vérification :** vérification avec le chemin /home/rabemananjara/Documents/JavaScript/eval/ecommerce-20261217/ecommerce/public/assets/images/kid-01.jpg
-les photos ne se montre pas .
-- **Fichier(s) et commit concernés :** arborescence ecommerce/, commit [identifiant]
-- **Explication personnelle :** j'ai cru 
+- **Modifications faites par l'étudiant et raison :** aucune
+- **Vérification :** test avec le chemin complet /home/.../kid-01.jpg : la photo ne s'affiche pas
+- **Fichier(s) et commit concernés :** sql/schema.sql, data/shop.db ; commit [identifiant]
+- **Explication personnelle :** j'ai cru qu'il fallait mettre le chemin complet de mon ordinateur. Or le navigateur cherche les images à partir du dossier public/, donc ce chemin ne marche pas.
+
+### Prompt n° 3
+
+- **Date et heure :** 17/12/2026, 11h46
+- **Auteur :** Rabemananjara Tanjonomena ETU5045
+- **Outil et modèle :** Claude (Anthropic), Claude Sonnet 5.5
+- **Étape concernée :** Étape 3 : fiche produit
+- **Objectif visé :** comprendre pourquoi la fiche produit ne s'affiche pas
+
+**Prompt envoyé :**
+
+```
+sa redirige vers une page mais quand je vais dans produits et je clique sur un produuit sa me fais sa en url[Thu Dec 17 11:46:04 2026] 127.0.0.1:47020 [500]: GET /produit/4
+
+mais rien n'est affiché pourquoi?
+```
+
+**Réponse de l'IA (résumé) :**
+
+> L'erreur 500 signifie que PHP a planté. Il faut afficher les erreurs dans index.php (display_errors, flight.handle_errors), puis vérifier que fiche.php n'est pas vide et regarder les colonnes de la table produit.
+
+**Utilisation de la réponse :**
+
+- **Modifications faites par l'étudiant et raison :** je me suis souvenus que mon collègue as fait une  bases produit.sq.l
+- **Vérification :** la fiche s'affiche ensuite avec le nom et le prix, mais sans les images. 
+- **Fichier(s) et commit concernés :** public/index.php, app/views/fiche.php ; commit [identifiant]
+- **Explication personnelle :** 
 
 *(ajouter autant de blocs que nécessaire)*
 
@@ -122,7 +148,7 @@ les photos ne se montre pas .
 | :---- | :---- | :---- | :---- | :---- |
 | 1 | E2 | 0 | modifiée | structure du dossier |
 | 2 | E1 | 1 | telle quelle |  |
-|  |  |  |  |  |
+| 3| E1 | 3 | rejetée | affichage page produit unique |
 
 ---
 
@@ -148,7 +174,7 @@ git shortlog -sne --all
 
 | Membre | Nombre de commits | Part estimée du travail (%) | Parties réalisées |
 | :---- | :---- | :---- | :---- |
-|  |  |  |  |
+|  E1|  |  |  |
 |  |  |  |  |
 
 ### Questions de compréhension (réponses individuelles, 3 lignes maximum)

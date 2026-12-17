@@ -4,7 +4,8 @@
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(520px,100%),1fr));gap:64px;align-items:start">
 
 <div style="display:flex;flex-direction:column;gap:16px">
-<img src="/assets/images/<?= htmlspecialchars($produit['image']) ?>" alt="<?= htmlspecialchars($produit['nom']) ?>" style="width:100%;border-radius:6px">
+<?php // la base contient assets/images/xxx.jpg : on ajoute seulement "/" devant ?>
+<img src="/<?= htmlspecialchars($produit['photo']) ?>" alt="<?= htmlspecialchars($produit['nom']) ?>" style="width:100%;border-radius:6px">
 </div>
 
 <div style="display:flex;flex-direction:column;gap:24px">
@@ -36,7 +37,7 @@
 </div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:28px">
 <?php foreach ($autres as $autre): ?>
-    <a href="/produit/<?= $autre['id'] ?>" style="display:flex;flex-direction:column;gap:12px"><img src="/assets/images/<?= htmlspecialchars($autre['image']) ?>" alt="<?= htmlspecialchars($autre['nom']) ?>" style="width:100%;aspect-ratio:370/390;object-fit:cover;border-radius:6px"><span style="display:flex;justify-content:space-between;gap:12px"><span style="font-family:'Fraunces',Georgia,serif;font-size:22px"><?= htmlspecialchars($autre['nom']) ?></span><span style="font-weight:700">$<?= number_format($autre['prix'], 2) ?></span></span></a>
+    <a href="/produit/<?= $autre['id'] ?>" style="display:flex;flex-direction:column;gap:12px"><img src="/<?= htmlspecialchars($autre['photo']) ?>" alt="<?= htmlspecialchars($autre['nom']) ?>" style="width:100%;aspect-ratio:370/390;object-fit:cover;border-radius:6px"><span style="display:flex;justify-content:space-between;gap:12px"><span style="font-family:'Fraunces',Georgia,serif;font-size:22px"><?= htmlspecialchars($autre['nom']) ?></span><span style="font-weight:700">$<?= number_format($autre['prix'], 2) ?></span></span></a>
 <?php endforeach; ?>
 </div>
 </section>
