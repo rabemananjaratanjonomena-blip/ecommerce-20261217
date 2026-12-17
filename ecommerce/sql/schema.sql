@@ -8,4 +8,6 @@ CREATE TABLE categorie (
 INSERT INTO categorie (nom, description, image) VALUES
     ('Femmes',  'Des détails soignés, du jour au soir.',       'women-01.jpg'),
     ('Hommes',  'Des basiques solides et quelques audaces.',   'men-02.jpg'),
-    ('Enfants', 'Confortable, résistant, prêt pour la récré.', 'kid-01.jpg');
+    ('Enfants', 'Confortable, résistant, prêt pour la récré.', 'kid-01.jpg'),
+    ('Accessoires', 'Les détails qui complètent une tenue.', 'baner-right-image-04.jpg');
+    
