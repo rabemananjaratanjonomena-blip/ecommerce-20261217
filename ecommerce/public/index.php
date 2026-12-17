@@ -1,6 +1,7 @@
 <?php
 require __DIR__ . '/../vendor/autoload.php';
 require __DIR__ . '/../app/models/categorie.php';
+require __DIR__ . '/../app/models/produit.php';
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 Flight::register('db', 'PDO', ['sqlite:' . __DIR__ . '/../data/shop.db'], function ($pdo) {
@@ -19,7 +20,23 @@ function page($vue, $donnees = [])
 }
 
 Flight::route('/', function () {
-    page('home', ['titre' => 'Accueil']);
+    $nouveautes = [];
+    foreach (liste_categories() as $categorie) {
+        $nouveautes[$categorie['id']] = derniers_produits($categorie['id'], 3);
+    }
+    page('home', ['titre' => 'Accueil', 'nouveautes' => $nouveautes]);
 });
 
+Flight::route('/produits', function () {
+    page('produits', ['titre' => 'Produits', 'produits' => tous_les_produits(), 'active' => null]);
+});
+
+Flight::route('/categorie/@id:[0-9]+', function ($id) {
+    $nom = nom_categorie($id);
+    if (!$nom) {
+        Flight::notFound();
+        return;
+    }
+    page('produits', ['titre' => $nom, 'produits' => produits_par_categorie($id), 'active' => (int) $id]);
+});
 Flight::start();
