@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/../vendor/autoload.php';
+require __DIR__ . '/../app/models/produit.php';
 require __DIR__ . '/../app/models/categorie.php';
 require __DIR__ . '/../app/models/produit.php';
 
@@ -39,4 +40,16 @@ Flight::route('/categorie/@id:[0-9]+', function ($id) {
     }
     page('produits', ['titre' => $nom, 'produits' => produits_par_categorie($id), 'active' => (int) $id]);
 });
+
+
+Flight::route('/produit/@id:[0-9]+', function ($id) {
+    $produit = fiche_produit($id);
+    if (!$produit) {
+        Flight::notFound();
+        return;
+    }
+    $autres = produits_similaires($id, $produit['categorie_id'], 3);
+    page('fiche', ['titre' => $produit['nom'], 'produit' => $produit, 'autres' => $autres]);
+});
+
 Flight::start();
