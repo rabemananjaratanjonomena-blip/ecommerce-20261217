@@ -1,0 +1,135 @@
+/* public/assets/css/style.css */
+:root {
+    --fond: #F5EFE6;
+    --texte: #1F1B16;
+    --accent: #B4472B;
+    --olive: #4F5B3A;
+    --texte-2: #4A433A;
+    --discret: #6B6358;
+    --titre: 'Fraunces', Georgia, serif;
+}
+
+body {
+    margin: 0;
+    background: var(--fond);
+    color: var(--texte);
+    font-family: 'DM Sans', system-ui, sans-serif;
+    line-height: 1.5;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--accent);
+}
+
+.bouton {
+    display: inline-block;
+    border-radius: 999px;
+    padding: 16px 32px;
+    font-weight: 700;
+    background: var(--accent);
+    color: #fff;
+}
+
+/* En-tête */
+.annonce {
+    background: var(--texte);
+    color: var(--fond);
+    text-align: center;
+    font-size: 13px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 12px 24px;
+}
+
+.entete {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 22px 40px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 32px;
+}
+
+.logo {
+    font-family: var(--titre);
+    font-style: italic;
+    font-weight: 600;
+    font-size: 30px;
+    letter-spacing: -.01em;
+}
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 32px;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.menu a {
+    padding: 10px 0;
+}
+
+.panier {
+    border: 1.5px solid var(--texte);
+    border-radius: 999px;
+    padding: 11px 22px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* Pied de page */
+.pied {
+    background: var(--texte);
+    color: #E8E0D2;
+}
+
+.pied-grille {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 80px 40px 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+    gap: 40px;
+}
+
+.pied-colonne {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 14px;
+}
+
+.pied-colonne p {
+    margin: 0;
+    max-width: 260px;
+}
+
+.pied-colonne a {
+    padding: 4px 0;
+}
+
+.pied-colonne b {
+    color: var(--fond);
+    font-size: 15px;
+}
+
+.pied .logo {
+    font-size: 32px;
+    color: var(--fond);
+}
+
+.copyright {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 40px 40px;
+    font-size: 13px;
+    color: #B9B0A0;
+}
