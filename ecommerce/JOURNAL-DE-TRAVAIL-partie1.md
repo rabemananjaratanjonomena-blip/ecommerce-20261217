@@ -244,23 +244,23 @@ git shortlog -sne --all
 
 | Étape | Terminé (oui, partiel, non) | Reste à faire ou limites connues |
 | :---- | :---- | :---- |
-| 0 |  |  |
-| 1 |  |  |
-| 2 |  |  |
-| 3 |  |  |
+| 0 | oui |  |
+| 1 | oui |  |
+| 2 | oui |  |
+| 3 | oui |  |
 
 ---
 
 ## 8\. Liste de contrôle avant rendu
 
-- [ ] Le dépôt est accessible à l'enseignant (public ou accès accordé)  
-- [ ] Le lien du dépôt et le hash du dernier commit sont renseignés (section 1\)  
-- [ ] Tous les membres ont des commits à leur nom  
+- [x] Le dépôt est accessible à l'enseignant (public ou accès accordé)  
+- [x] Le lien du dépôt et le hash du dernier commit sont renseignés (section 1\)  
+- [x] Tous les membres ont des commits à leur nom  
 - [ ] Les messages de commit suivent le format `[etape-N] description courte`  
-- [ ] Le fichier `sql/schema.sql` crée la base et insère des données de test (catégories et produits)  
-- [ ] Le projet démarre avec `composer install` puis `php -S localhost:8000 -t public`  
-- [ ] Les pages d'accueil, de liste et de fiche sont fidèles à `index.html`, `products.html` et `single-product.html` (couleurs, polices, images)  
-- [ ] Les chemins des images et des feuilles CSS commencent par `/` et les styles sont dans `public/assets/css/`  
-- [ ] Les sections 2, 3, 4 et 6 sont remplies  
-- [ ] Chaque prompt IA figure dans la section 4, avec son auteur  
-- [ ] Les lignes d'exemple ont été supprimées
+- [x] Le fichier `sql/schema.sql` crée la base et insère des données de test (catégories et produits)  
+- [x] Le projet démarre avec `composer install` puis `php -S localhost:8000 -t public`  
+- [x] Les pages d'accueil, de liste et de fiche sont fidèles à `index.html`, `products.html` et `single-product.html` (couleurs, polices, images)  
+- [ ] Les chemins des images et des feuilles CSS commencent par `/`et les styles sont dans `public/assets/css/`  
+- [] Les sections 2, 3, 4 et 6 sont remplies  
+- [x] Chaque prompt IA figure dans la section 4, avec son auteur  
+- [x] Les lignes d'exemple ont été supprimées
