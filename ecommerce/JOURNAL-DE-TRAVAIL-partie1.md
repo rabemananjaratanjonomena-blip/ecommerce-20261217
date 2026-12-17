@@ -62,11 +62,11 @@ Un bloc par prompt. Copier le modèle.
 
 ### Prompt n° 1
 
-- **Date et heure :**  
-- **Auteur :** Prénom NOM  
-- **Outil et modèle :** (exemple : Claude Sonnet, ChatGPT, GitHub Copilot)  
-- **Étape concernée :**  
-- **Objectif visé :**
+- **Date et heure :** 17/12/2026 9:50
+- **Auteur :** Ryan RAZAFIMBELO  
+- **Outil et modèle :** Claude Sonnet  
+- **Étape concernée :**  0
+- **Objectif visé :** acclereration de la creation de la structure
 
 **Prompt envoyé :**
 
@@ -140,7 +140,57 @@ mais rien n'est affiché pourquoi?
 - **Fichier(s) et commit concernés :** public/index.php, app/views/fiche.php ; commit [identifiant]
 - **Explication personnelle :** 
 
-*(ajouter autant de blocs que nécessaire)*
+### Prompt n° 3
+
+- **Date et heure :** 17/12/2026 11:03 
+- **Auteur :**  Ryan RZAFIMBELO
+- **Outil et modèle :**  Claude Sonet
+- **Étape concernée :**  2
+- **Objectif visé :** amelioration visuel des categories, et affichage des produits
+
+**Prompt envoyé :**
+
+```
+passons directement a l'etape 2, notifies moi si l'etape 1 et 2 sont independantes puisque je ne m'occupe pas de l'etape 1
+```
+
+**Réponse de l'IA (résumé) :**
+
+> il m'a d'abord demandé si j'ai deja creer la table pour le produit, puis nous avons continué question par question.
+
+**Utilisation de la réponse :**
+
+- **Modifications faites par l'étudiant et raison :**  dans  les fonctions il m'a donne des colonnes en trop. je lui ai montré la creation de la table.
+- **Vérification :** il a pu m'aider sur les fonctions de maniere correcte. 
+- **Fichier(s) et commit concernés :**  produits.php, produit.php, , produit.sql, home.php, index.php, style.css; `etape 2 fait`
+- **Explication personnelle :** nous avons cree les fonctions necessaires pour que la page produit marche.(`tous_les_produits()`, `produits_par_categorie()`, `nom_categorie()`, `derniers_produits()` )
+
+### Prompt n° 4
+
+- **Date et heure :** 17/12/2026, 11h46
+- **Auteur :** Rabemananjara Tanjonomena ETU5045
+- **Outil et modèle :** Claude (Anthropic), Claude Sonnet 5.5
+- **Étape concernée :** Étape 3 : fiche produit
+- **Objectif visé :** comprendre pourquoi la fiche produit ne s'affiche pas
+
+**Prompt envoyé :**
+
+```
+sa redirige vers une page mais quand je vais dans produits et je clique sur un produuit sa me fais sa en url[Thu Dec 17 11:46:04 2026] 127.0.0.1:47020 [500]: GET /produit/4
+
+mais rien n'est affiché pourquoi?
+```
+
+**Réponse de l'IA (résumé) :**
+
+> L'erreur 500 signifie que PHP a planté. Il faut afficher les erreurs dans index.php (display_errors, flight.handle_errors), puis vérifier que fiche.php n'est pas vide et regarder les colonnes de la table produit.
+
+**Utilisation de la réponse :**
+
+- **Modifications faites par l'étudiant et raison :** je me suis souvenus que mon collègue as fait une  bases produit.sq.l
+- **Vérification :** la fiche s'affiche ensuite avec le nom et le prix, mais sans les images. 
+- **Fichier(s) et commit concernés :** public/index.php, app/views/fiche.php ; commit [identifiant]
+- **Explication personnelle :**
 
 ### Récapitulatif des prompts
 
@@ -149,6 +199,8 @@ mais rien n'est affiché pourquoi?
 | 1 | E2 | 0 | modifiée | structure du dossier |
 | 2 | E1 | 1 | telle quelle |  |
 | 3| E1 | 3 | rejetée | affichage page produit unique |
+| 3 | E2 | 2 | modifiée | etape 2 fait |
+| 4 | E1 | 3 | rejetée | affichage page produit unique |
 
 ---
 
@@ -181,10 +233,10 @@ git shortlog -sne --all
 
 | Question | Réponse de l'étudiant 1 | Réponse de l'étudiant 2 |
 | :---- | :---- | :---- |
-| Pourquoi les chemins `assets/images/...` du template ont-ils été remplacés par `/assets/images/...` ? |  |  |
-| Pourquoi les styles écrits en ligne dans les pages du template ont-ils été regroupés dans `style.css` avec des variables CSS ? |  |  |
-| Pourquoi utilise-t-on une requête préparée au lieu de concaténer l'identifiant dans le SQL ? |  |  |
-| Quelle partie du code a été la plus difficile à écrire, et pourquoi ? |  |  |
+| Pourquoi les chemins `assets/images/...` du template ont-ils été remplacés par `/assets/images/...` ? | Sans /, le chemin part de l'adresse de la page : sur /produit/3, le navigateur chercherait /produit/assets/images/..., qui n'existe pas. Avec /, il part toujours de la racine du site (public/). | c'est une  question de racine, si il n'y a pas de racine le chemin n'est pas relatif  |
+| Pourquoi les styles écrits en ligne dans les pages du template ont-ils été regroupés dans `style.css` avec des variables CSS ? | Pour ne pas répéter les mêmes styles dans chaque vue, et rendre le code plus lisible. Avec les variables, on change une couleur à un seul endroit. | comme ca il n'est pas obligé d'ecrire une nouvelle fois tous les styles si on veut creer de nouvelles pages. c'est une question d'opptimisation.|
+| Pourquoi utilise-t-on une requête préparée au lieu de concaténer l'identifiant dans le SQL ? | La valeur est envoyée séparément du SQL : elle ne peut pas être interprétée comme une commande. Cela protège contre l'injection SQL. | Avec la concaténation, une saisie comme 1 OR 1=1 modifie la requête et permet une injection SQ |
+| Quelle partie du code a été la plus difficile à écrire, et pourquoi ? | La fiche produit : la page plantait (erreur 500), puis les images ne s'affichaient pas, car la base de mon collègue utilisait la colonne photo avec le chemin assets/images/..., alors que mon code attendait image avec le nom seul. | la creation des views, c'etait compliqué de le relier aux models, de plus ecrire cette partie m'a fait perdre du temps |
 
 ---
 
